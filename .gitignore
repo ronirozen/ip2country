@@ -1,0 +1,32 @@
+# --- Binaries ---
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+ip2country
+main
+bin/
+
+# --- Test & Coverage ---
+*.test
+*.out
+
+# --- Dependencies ---
+# vendor/
+
+# --- Workspaces ---
+go.work
+go.work.sum
+
+# --- Secrets (CRITICAL FIX) ---
+.env
+.env.local
+.env.*
+!*.example
+
+# --- IDE & OS (Best Practice) ---
+.idea/
+.vscode/
+.DS_Store
