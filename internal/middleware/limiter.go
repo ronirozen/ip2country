@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"encoding/json"
+	"net"
 	"net/http"
 	"strings"
 
@@ -25,7 +26,11 @@ func (lm *LimiterMiddleware) Handle(next http.Handler) http.Handler {
 		// NOTE: Since this service is public and unauthenticated, we must rely on IP.
 		// In a fully authenticated system, we would prefer using a distinct UserID or API Key
 		// to avoid limiting multiple users sharing the same NAT/Public IP.
-		ip := strings.Split(r.RemoteAddr, ":")[0]
+		ip, _, err := net.SplitHostPort(r.RemoteAddr)
+		if err != nil {
+			// Fallback if RemoteAddr is not in the expected format (e.g. mock tests without port)
+			ip = strings.Split(r.RemoteAddr, ":")[0]
+		}
 
 		if !lm.manager.Allow(ip) {
 			w.WriteHeader(http.StatusTooManyRequests)
