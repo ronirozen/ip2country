@@ -17,7 +17,9 @@ func NewRepository(dbType string) (GeoRepository, error) {
 
 	case "mock", "":
 		// Default fallback for local development or testing
-		return NewCsvMockRepository(), nil
+		// We hardcode the filename for now, but it could come from config.
+		repo, err := NewCsvMockRepository("data.csv")
+		return repo, err
 
 	default:
 		return nil, fmt.Errorf("unsupported database type: %s", dbType)

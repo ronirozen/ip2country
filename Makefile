@@ -17,6 +17,11 @@ build:
 	@echo "Building binary..."
 	go build -o bin/$(APP_NAME) cmd/server/main.go
 
+# Run locally (uses .env)
+run: build
+	@echo "Running server..."
+	./bin/$(APP_NAME)
+
 # Build the Docker image
 docker:
 	@echo "Building Docker image..."
